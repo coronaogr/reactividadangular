@@ -1,0 +1,30 @@
+<h2>Componente Principal</h2>
+
+<p>Este componente gestiona el acceso al Componente Hijo:</p>
+
+---
+
+<h3>1. Acceso al Hijo como Navegación </h3>
+<button routerLink="/data">Ir a /data (Componente Hijo como Navegación)</button>
+
+---
+
+<h3>2. Acceso al Hijo como Componente Incrustado </h3>
+
+<button (click)="toggleChild()">
+  @if (showChildInline()) {
+    Ocultar Componente Hijo
+  } @else {
+    Mostrar Componente Hijo
+  }
+</button>
+
+<div class="child-container">
+  @if (showChildInline()) {
+    <p> Componente Hijo incrustado </p>
+    <app-child></app-child>
+    <p> Fin del Componente Hijo </p>
+  } @else {
+    <p>El componente hijo está oculto.</p>
+  }
+</div>
